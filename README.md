@@ -2,6 +2,8 @@
 
 Full-stack mobile e-commerce web application built with **React (Vite)**, **Node.js (Express)**, and **MongoDB Atlas**.
 
+**Live Demo:** https://ecommerce-mobile-website-lime.vercel.app/
+
 ## Tech Stack
 - **Frontend:** React 19, React Router, Lucide Icons, Vite (`client/`)
 - **Backend:** Express.js, JWT Authentication, Bcrypt, Multer (`server/`)
