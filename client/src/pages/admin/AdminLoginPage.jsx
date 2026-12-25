@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { apiFetch } from '../../api';
 import { useStore } from '../../context/StoreContext';
+import PasswordInput from '../../components/PasswordInput';
 
 export default function AdminLoginPage() {
   const { setAdmin, showToast } = useStore();
@@ -36,7 +37,7 @@ export default function AdminLoginPage() {
           </div>
           <div className="form-group">
             <label>Password</label>
-            <input className="form-control" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+            <PasswordInput required value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
           <button className="btn btn-primary" style={{ width: '100%' }} type="submit">Log In</button>
         </form>

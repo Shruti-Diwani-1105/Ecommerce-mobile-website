@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Trash2, Plus } from 'lucide-react';
 import { apiFetch, formatINR } from '../../api';
 import { useStore } from '../../context/StoreContext';
+import PasswordInput from '../../components/PasswordInput';
 
 export function AdminOrdersPage() {
   const { showToast } = useStore();
@@ -293,7 +294,7 @@ export function AdminUsersPage() {
           </div>
           <div className="form-group">
             <label>Password</label>
-            <input className="form-control" type="password" required value={form.admin_pass} onChange={(e) => setForm({ ...form, admin_pass: e.target.value })} />
+            <PasswordInput required value={form.admin_pass} onChange={(e) => setForm({ ...form, admin_pass: e.target.value })} />
           </div>
           <div className="form-group">
             <label>Job</label>

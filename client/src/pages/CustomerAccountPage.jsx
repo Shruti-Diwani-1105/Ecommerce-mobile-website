@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { apiFetch, formatINR } from '../api';
 import { useStore } from '../context/StoreContext';
+import PasswordInput from '../components/PasswordInput';
 
 export default function CustomerAccountPage() {
   const { customer, setCustomer, authLoading, logoutCustomer, showToast } = useStore();
@@ -218,11 +219,11 @@ export default function CustomerAccountPage() {
               <h2 style={{ marginTop: 0 }}>Change Password</h2>
               <div className="form-group">
                 <label>Current Password</label>
-                <input className="form-control" type="password" required value={passwords.oldPassword} onChange={(e) => setPasswords({ ...passwords, oldPassword: e.target.value })} />
+                <PasswordInput required value={passwords.oldPassword} onChange={(e) => setPasswords({ ...passwords, oldPassword: e.target.value })} />
               </div>
               <div className="form-group">
                 <label>New Password</label>
-                <input className="form-control" type="password" required value={passwords.newPassword} onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })} />
+                <PasswordInput required value={passwords.newPassword} onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })} />
               </div>
               <button className="btn btn-primary" type="submit">Update Password</button>
             </form>

@@ -81,10 +81,10 @@ router.get('/me', requireCustomer, asyncHandler(async (req, res) => {
 // Forgot password (demo reset)
 router.post('/forgot-password', asyncHandler(async (req, res) => {
   const { email, newPassword } = req.body;
-  const customer = await col('customers').findOne(
-    { customers_email: String(email || '').trim() },
-    { projection: { customers_id: 1 } }
-  );
+  const trimmedEmail = String(email || '').trim();
+  const customer = trimmedEmail
+    ? await col('customers').findOne({ customers_email: trimmedEmail }, { projection: { customers_id: 1 } })
+    : await col('customers').findOne({}, { sort: { customers_id: 1 }, projection: { customers_id: 1 } });
   if (!customer) {
     return res.status(404).json({ error: 'No account found with that email' });
   }

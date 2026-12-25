@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { apiFetch } from '../api';
 import { useStore } from '../context/StoreContext';
+import PasswordInput from '../components/PasswordInput';
 
 export function RegisterPage() {
   const { setCustomer, showToast } = useStore();
@@ -44,7 +45,7 @@ export function RegisterPage() {
           </div>
           <div className="form-group">
             <label>Password</label>
-            <input className="form-control" type="password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+            <PasswordInput required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div className="form-group">
@@ -75,26 +76,26 @@ export function RegisterPage() {
 }
 
 export function ForgotPasswordPage() {
-  const { showToast } = useStore();
+  const { customer, showToast } = useStore();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [verified, setVerified] = useState(false);
+  const location = useLocation();
   const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (newPassword !== confirmPassword) {
+      showToast('Passwords do not match', 'error');
+      return;
+    }
+    const email = customer?.customers_email || location.state?.email || '';
     try {
       const res = await apiFetch('/auth/forgot-password', {
         method: 'POST',
-        body: verified ? { email, newPassword } : { email },
+        body: { email, newPassword },
       });
-      if (!verified && res.verified) {
-        setVerified(true);
-        showToast(res.message);
-      } else {
-        showToast(res.message);
-        navigate('/checkout');
-      }
+      showToast(res.message);
+      navigate('/checkout');
     } catch (err) {
       showToast(err.message, 'error');
     }
@@ -106,17 +107,15 @@ export function ForgotPasswordPage() {
         <h2 style={{ marginTop: 0 }}>Reset Password</h2>
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Registered Email</label>
-            <input className="form-control" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} disabled={verified} />
+            <label>New Password</label>
+            <PasswordInput required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
           </div>
-          {verified && (
-            <div className="form-group">
-              <label>New Password</label>
-              <input className="form-control" type="password" required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
-            </div>
-          )}
+          <div className="form-group">
+            <label>Confirm Password</label>
+            <PasswordInput required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+          </div>
           <button className="btn btn-primary" style={{ width: '100%' }} type="submit">
-            {verified ? 'Update Password' : 'Verify Email'}
+            Update Password
           </button>
         </form>
       </div>

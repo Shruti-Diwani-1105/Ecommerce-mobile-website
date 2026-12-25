@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Truck } from 'lucide-react';
 import { apiFetch, formatINR } from '../api';
 import { useStore } from '../context/StoreContext';
+import PasswordInput from '../components/PasswordInput';
 
 export default function CheckoutPage() {
   const { customer, setCustomer, cart, refreshCart, showToast } = useStore();
@@ -58,13 +59,13 @@ export default function CheckoutPage() {
             </div>
             <div className="form-group">
               <label>Password</label>
-              <input className="form-control" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+              <PasswordInput required value={password} onChange={(e) => setPassword(e.target.value)} />
             </div>
             <button className="btn btn-primary" style={{ width: '100%' }} type="submit">Login</button>
           </form>
           <div style={{ marginTop: 16, display: 'flex', justifyContent: 'space-between', fontSize: 14 }}>
             <Link to="/register" style={{ color: 'var(--primary-dark)', fontWeight: 600 }}>New? Register Here</Link>
-            <Link to="/forgot-password" style={{ color: 'var(--muted)' }}>Forgot Password?</Link>
+            <Link to="/forgot-password" state={{ email }} style={{ color: 'var(--muted)' }}>Forgot Password?</Link>
           </div>
         </div>
       </div>
